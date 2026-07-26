@@ -1,0 +1,23 @@
+acl "red_local" {
+	127.0.0.0/8;
+	10.10.10.0/24;
+	::1;
+};
+options {
+	directory "/var/cache/bind";
+
+	# Reenviadores: a quien le pregunta bind si no sabe la respuesta
+	forwarders {
+		8.8.8.8;
+		8.8.4.4;
+	};
+
+	dnssec-validation auto;
+	listen-on-v6 { any; };
+	
+	# Quien puede hacer consultas a este servidor
+	allow-query { red_local; };
+	
+	# Permite que este servidor sea autoritativo tambien para recursion
+	recursion yes;
+};
